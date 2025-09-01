@@ -2,7 +2,7 @@ import hotbg from "./assets/hot.jpg";
 import coldbg from "./assets/cold.jpg";
 import Descriptions from "./components/Descriptions";
 import { useEffect, useState } from "react";
-import { getFormattedWeatherData } from './weatherService';
+import { getFormattedWeatherData, checkRainForecast } from './weatherService';
 
 function App() {
   const [city, setCity] = useState("Paris");
@@ -18,6 +18,10 @@ function App() {
 
     fetchWeatherData();
   }, [units, city]);
+
+  useEffect(() => {
+    checkRainForecast(city, units);
+  }, [city, units]);
 
   const handleUnitsClick = (e) => { 
     const button = e.currentTarget;

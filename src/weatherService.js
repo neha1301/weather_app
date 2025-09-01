@@ -36,5 +36,21 @@ const getFormattedWeatherData = async (city, units = "metric") => {
   };
 };
 
-export { getFormattedWeatherData };
+import { sendSlackNotification } from "./slackService";
+
+const checkRainForecast = async (city, units = "metric") => {
+  const URL = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=bc4f1bc8ce3dabbb5a5fb54a126e0798&units=${units}`;
+
+  const data = await fetch(URL)
+    .then((res) => res.json())
+    .then((data) => data);
+
+  data.list.forEach(forecast => {
+    if (forecast.rain && forecast.rain['3h'] > 40) {
+      sendSlackNotification(`Heavy rain forecasted in ${city}: ${forecast.rain['3h']}mm at ${forecast.dt_txt}`);
+    }
+  });
+};
+
+export { getFormattedWeatherData, checkRainForecast };
 
